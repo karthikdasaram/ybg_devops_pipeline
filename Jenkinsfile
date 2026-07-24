@@ -1,9 +1,10 @@
 pipeline {
-    agent any
+    agent {
+        label 'jenkins-agent'
+    }
 
     environment {
         AWS_REGION = "eu-north-1"
-        ECR_REPO = "249173798495.dkr.ecr.eu-north-1.amazonaws.com/ybg-website"
         IMAGE_NAME = "ybg-website"
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
@@ -30,6 +31,15 @@ pipeline {
                 docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .
                 '''
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build completed successfully!'
+        }
+        failure {
+            echo 'Build failed!'
         }
     }
 }
