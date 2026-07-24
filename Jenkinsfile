@@ -84,9 +84,9 @@ pipeline {
                 --password-stdin \
                 249173798495.dkr.ecr.eu-north-1.amazonaws.com
 
-                docker compose pull
+                docker-compose pull
 
-                docker compose up -d
+                docker-compose up -d
 
                 docker image prune -f
 
