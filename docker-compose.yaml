@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  ybg-website:
+    build: .
+    container_name: ybg-website
+
+    ports:
+      - "5000:5000"
+
+    env_file:
+      - backend/.env
+
+    restart: unless-stopped
