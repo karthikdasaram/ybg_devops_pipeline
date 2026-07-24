@@ -2,7 +2,8 @@ version: "3.9"
 
 services:
   ybg-website:
-    build: .
+    image: 249173798495.dkr.ecr.eu-north-1.amazonaws.com/ybg-website:latest
+
     container_name: ybg-website
 
     ports:
